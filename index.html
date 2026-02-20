@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Team Rating Portal</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#1e1e2f,#3a3a6a);
+  color: white;
+  padding: 20px;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+h1 { text-align: center; }
+select, input {
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0 15px 0;
+  border-radius: 6px;
+  border: none;
+}
+button {
+  width: 100%;
+  padding: 12px;
+  background: #00ffcc;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+}
+button:hover { background: #00ddb3; }
+.member {
+  margin-bottom: 25px;
+  padding: 10px;
+  background: rgba(0,0,0,0.3);
+  border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Team Rating Portal</h1>
+
+<label>Your Name</label>
+<input type="text" id="rater" required>
+
+<div id="members"></div>
+
+<button onclick="submitData()">Submit Ratings</button>
+</div>
+
+<script>
+const traits = ["Leadership","Confidence","Communication","Teamwork","Intelligence"];
+
+const members = [
+  "ADITHYA",
+  "AYUSH",
+  "KIRAN",
+  "OBAID",
+  "ISHU",
+  "NEHA",
+  "ANTARA"
+];
+
+const container = document.getElementById("members");
+
+members.forEach((memberName, index) => {
+  let div = document.createElement("div");
+  div.className = "member";
+  div.innerHTML = `<h3>${memberName}</h3>`;
+  
+  traits.forEach(trait=>{
+    div.innerHTML += `
+      <label>${trait}</label>
+      <select id="M${index}_${trait}">
+        <option value="">Select</option>
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+        <option>4</option>
+        <option>5</option>
+      </select>
+    `;
+  });
+  
+  container.appendChild(div);
+});
+
+function submitData(){
+  const rater = document.getElementById("rater").value;
+  let scores = [];
+  
+  members.forEach((memberName, index)=>{
+    traits.forEach(trait=>{
+      scores.push(document.getElementById(`M${index}_${trait}`).value);
+    });
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbwnUuaiPokpT6cTg_hujpbLMywMLRCo2Ti0uG1sDiQLukUS280Oi69yrDMVSYsx5xEW/exec", {
+    method: "POST",
+    body: JSON.stringify({rater:rater,scores:scores})
+  }).then(()=>alert("Submitted Successfully!"));
+}
+</script>
+
+</body>
+</html>
